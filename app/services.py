@@ -102,7 +102,7 @@ async def get_url_service(input: str, session: AsyncSession):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="Url Not Found")
     if (
         url.expires_at is not None
-        and url.expires_at < normalize_utc(datetime.now(timezone.utc))
+        and normalize_utc(url.expires_at) < normalize_utc(datetime.now(timezone.utc))
     ):
         raise HTTPException(status_code=status.HTTP_410_GONE,detail="expired url code" )
 
